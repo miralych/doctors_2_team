@@ -1,0 +1,10 @@
+/dropbox/
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+*.dt
+.env*
+.idea/
+.DS_Store
+~$*
