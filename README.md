@@ -2,7 +2,7 @@
 
 **Кейс № 7 · Проектная деятельность · ИНБО-30-25**
 
-[Команда](TEAM.md) · [Сдача в GitVerse](docs/gitverse.md) · [Документация](docs/README.md) · [32 пункта сдачи](docs/checklist.md) · [Аналитическая записка](docs/05-analytical-note.md) · [Слайды PDF](docs/defense/SlotDoc.pdf) · [PowerPoint](docs/defense/SlotDoc.pptx) · [Сценарий защиты](docs/defense/README.md)
+[Репозиторий в GitVerse](https://gitverse.ru/miralych/7_case_doctors_2_team) · [Команда](TEAM.md) · [Проверка проекта](docs/gitverse.md) · [Документация](docs/README.md) · [32 пункта сдачи](docs/checklist.md) · [Аналитическая записка](docs/05-analytical-note.md) · [Слайды PDF](docs/defense/SlotDoc.pdf) · [PowerPoint](docs/defense/SlotDoc.pptx) · [Сценарий защиты](docs/defense/README.md)
 
 SlotDoc показывает, когда у врача есть свободное время, и пересчитывает загрузку после записи, переноса или отмены. В демо три врача, 21 смена и **189 доступных слотов**. Перерыв виден в календаре, но не входит в расчёт.
 
