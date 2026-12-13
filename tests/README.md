@@ -16,7 +16,7 @@
 | AT-10 | test_import_examples · R3 | Два раза добавить смену и запись 21.12 | По одной новой строке, затем ноль; занято 1 из 5 |
 | AT-11 | test_report_contract · R5 | GET /api/report с ролью admin и датами модуля 1С | 200, text/csv, все строки совпадают с report.csv |
 
-**Прогон 13.12.2026:** AT-01–AT-11 пройдены, 20 тестовых случаев с параметризацией, Python 3.11.2, SQLite 3.40.1. Команда: `python -m pytest -q`. [Журнал CI](https://github.com/miralych/doctors_2_team/actions/workflows/tests.yml). Результат относится к веб-стенду, не к запуску BSL.
+**Прогон 13.12.2026:** AT-01–AT-11 пройдены, 20 тестовых случаев с параметризацией, Python 3.11.2, SQLite 3.40.1. Команда: `python -m pytest -q`. [Повторная проверка после импорта в GitVerse](../docs/gitverse.md). Результат относится к веб-стенду, не к запуску BSL.
 
 ## Ручная сверка
 

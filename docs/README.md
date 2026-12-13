@@ -10,7 +10,8 @@
 | 5–6. Контейнеры, компоненты, процесс | [Архитектура и BPMN](03-architecture.md), [график работ](04-progress.md) |
 | 7. Модель и качество данных | [ERD](images/erd.png), [словарь](03-architecture.md), [проверки](../tests/README.md) |
 | 8. Выбор стека | [ADR-0001](adr/0001-tech-stack.md), [компетенции](../TEAM.md) |
-| Git и CI | [Правила](../CONTRIBUTING.md), [сценарий CI](../.github/workflows/tests.yml) |
+| GitVerse | [Правила](../CONTRIBUTING.md), [перенос, задачи и ревью](gitverse.md) |
+| Обсуждения | [Сетка и перенос](meetings/01.md), [проверка перед защитой](meetings/02.md) |
 | Защита | [Текст и вопросы](defense/README.md), [PPTX](defense/SlotDoc.pptx), [PDF](defense/SlotDoc.pdf) |
 
 ## Источники
