@@ -1,0 +1,2 @@
+appt_id,doctor_id,slot_datetime,status,patient_code
+A200,D1,2026-12-21T09:00,booked,P150

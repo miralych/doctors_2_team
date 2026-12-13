@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>SlotDoc · Регистратура</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="wrap">
+      <strong
+        ><svg viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="12" fill="#087c73" />
+          <path stroke="white" stroke-width="7" d="M20 8V32M8 20H32" />
+          <path stroke="#aaf1dc" stroke-width="7" d="M23 20H32" /></svg
+        >SlotDoc</strong
+      >
+      <nav>
+        <button data-page="0"><i data-i="calendar"></i>Расписание</button
+        ><button data-page="1"><i data-i="chart"></i>Загрузка</button
+        ><button data-page="2" hidden>Импорт и журнал</button>
+      </nav>
+      <label class="role"
+        ><i data-i="user"></i
+        ><select id="role" aria-label="Демонстрационная роль">
+          <option value="desk">Регистратура</option>
+          <option value="doctor">Врач · Соколова</option>
+          <option value="admin">Администратор</option>
+        </select></label
+      >
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row">
+      <h1></h1>
+      <button id="primary" class="solid"></button>
+    </div>
+    <div id="filters" class="row">
+      <div class="group">
+        <button id="prev" aria-label="Назад">‹</button
+        ><button id="period"></button
+        ><button id="next" aria-label="Вперёд">›</button>
+      </div>
+      <select id="specialty" aria-label="Специальность"></select
+      ><select id="doctor" aria-label="Врач"></select>
+      <div class="group">
+        <button id="day">День</button><button id="week">Неделя</button>
+      </div>
+    </div>
+    <div id="legend">
+      <span class="green">Свободно</span><span class="blue">Записан</span
+      ><span class="grey">Перерыв</span><span class="purple">Завершён</span
+      ><b id="summary"></b>
+    </div>
+    <section id="content"></section>
+    <footer>
+      SlotDoc &nbsp; / &nbsp; Учебный стенд · ИНБО-30-25
+      <button id="reset">К демо-неделе</button>
+    </footer>
+  </main>
+  <dialog>
+    <form id="form">
+      <div class="row">
+        <h2></h2>
+        <button type="button" id="close" aria-label="Закрыть">×</button>
+      </div>
+      <div id="fields"></div>
+      <p id="error"></p>
+      <button class="solid" id="submit">Сохранить</button>
+    </form>
+  </dialog>
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</html>
