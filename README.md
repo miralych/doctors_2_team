@@ -2,7 +2,7 @@
 
 **Кейс № 7 · Проектная деятельность · ИНБО-30-25**
 
-[Команда](TEAM.md) · [Документация](docs/README.md) · [32 пункта сдачи](docs/checklist.md) · [Аналитическая записка](docs/05-analytical-note.md) · [Слайды PDF](docs/defense/SlotDoc.pdf) · [PowerPoint](docs/defense/SlotDoc.pptx) · [Сценарий защиты](docs/defense/README.md)
+[Команда](TEAM.md) · [Сдача в GitVerse](docs/gitverse.md) · [Документация](docs/README.md) · [32 пункта сдачи](docs/checklist.md) · [Аналитическая записка](docs/05-analytical-note.md) · [Слайды PDF](docs/defense/SlotDoc.pdf) · [PowerPoint](docs/defense/SlotDoc.pptx) · [Сценарий защиты](docs/defense/README.md)
 
 SlotDoc показывает, когда у врача есть свободное время, и пересчитывает загрузку после записи, переноса или отмены. В демо три врача, 21 смена и **189 доступных слотов**. Перерыв виден в календаре, но не входит в расчёт.
 
@@ -45,7 +45,7 @@ python -m uvicorn src.main:app --port 8000
 | [src](src) | FastAPI, SQLite и веб-клиент без сборки |
 | [src/1c](src/1c) | Модуль формы получения отчёта по HTTP (BSL) и модель регистров |
 | [data](data) · [tools](tools) | Синтетика и генератор `python tools/generate.py` |
-| [tests](tests) | Проверки API, транзакций и отчёта; [GitHub Actions](.github/workflows/tests.yml) |
+| [tests](tests) | Проверки API, транзакций и отчёта; [порядок запуска](tests/README.md) |
 | [docs](docs) | Практики 1–8, проектные решения и защита |
 
 **Только учебный стенд.** Роли переключаются без пароля, сервер доверяет заголовку `X-Role`. Не размещайте реальные данные пациентов и не используйте стенд как медицинскую систему. Рабочее хранилище — SQLite, не 1С. Проверен HTTP-ответ для модуля, запуск на платформе 1С не подтверждён. [Происхождение материалов и ограничения](docs/README.md#источники).
