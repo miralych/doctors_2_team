@@ -104,13 +104,13 @@ def test_repeat(client, table):
     response = client.post(
         "/api/import/" + table,
         headers=ADMIN,
-        content=Path(f"data/{table}.csv").read_bytes(),
+        content=Path(f"data/sample/{table}.csv").read_bytes(),
     )
     assert response.json() == {"added": 0}
 
 
 def test_csv_atomic(client):
-    header = Path("data/appointments.csv").read_text().splitlines()[0] + "\n"
+    header = Path("data/sample/appointments.csv").read_text().splitlines()[0] + "\n"
     body = (
         header
         + "A200,D1,2026-12-14T09:00,booked,P150\nA201,D2,2026-12-14T09:00,unknown,P001\n"
@@ -123,7 +123,7 @@ def test_csv_atomic(client):
 
 
 def test_future_and_partial_break(client):
-    header = Path("data/work_slots.csv").read_text().splitlines()[0] + "\n"
+    header = Path("data/sample/work_slots.csv").read_text().splitlines()[0] + "\n"
     body = header + "D1,2099-01-01,09:00,11:20,30,09:45,10:15\n"
     assert client.post(
         "/api/import/work_slots", headers=ADMIN, content=body
@@ -136,3 +136,46 @@ def test_future_and_partial_break(client):
             "SELECT appt_id FROM appointments WHERE slot_datetime LIKE '2099%'"
         ).fetchone()[0]
     assert post(client, "complete", id=key) == 422
+
+
+@pytest.mark.parametrize(
+    "sample,table,code",
+    [
+        ("break", "appointments", 422),
+        ("duplicate", "appointments", 409),
+        ("status", "appointments", 422),
+        ("shift", "work_slots", 422),
+    ],
+)
+def test_negative_files(client, sample, table, code):
+    before = rows(client)
+    body = Path(f"data/sample/negative/{sample}.csv").read_bytes()
+    response = client.post("/api/import/" + table, headers=ADMIN, content=body)
+    assert response.status_code == code
+    assert rows(client) == before
+    with main.transaction() as db:
+        assert db.execute("SELECT count(*) FROM work_slots").fetchone()[0] == 21
+        assert db.execute("SELECT count(*) FROM appointments").fetchone()[0] == 135
+
+
+def test_import_examples(client):
+    for expected in (1, 0):
+        for table, sample in [("work_slots", "shift"), ("appointments", "visit")]:
+            body = Path(f"data/examples/{sample}.csv").read_bytes()
+            assert client.post(
+                "/api/import/" + table, headers=ADMIN, content=body
+            ).json() == {"added": expected}
+    result = client.get(
+        "/api/schedule?start=2026-12-21&end=2026-12-21", headers=DESK
+    ).json()["rows"]
+    assert [(r["slots_booked"], r["slots_total"]) for r in result] == [(1, 5)]
+
+
+def test_report_contract(client):
+    result = client.get("/api/report" + DATES, headers=ADMIN)
+    assert result.status_code == 200
+    assert result.headers["content-type"].startswith("text/csv")
+    assert (
+        result.content.decode("utf-8").splitlines()
+        == Path("data/report.csv").read_text().splitlines()
+    )

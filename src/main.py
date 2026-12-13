@@ -173,7 +173,9 @@ async def lifespan(app):
                 load(
                     db,
                     name,
-                    (ROOT / "data" / (name + ".csv")).read_text(encoding="utf-8"),
+                    (ROOT / "data" / "sample" / (name + ".csv")).read_text(
+                        encoding="utf-8"
+                    ),
                 )
     yield
 

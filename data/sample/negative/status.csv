@@ -1,0 +1,3 @@
+appt_id,doctor_id,slot_datetime,status,patient_code
+N3,D1,2026-12-14T09:00,booked,P150
+N4,D1,2026-12-14T11:00,unknown,P149

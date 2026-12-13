@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def write(name, header, rows):
-    with Path(f"data/{name}.csv").open("w", encoding="utf-8", newline="") as f:
+    with Path(f"data/sample/{name}.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(header.split())
         writer.writerows(rows)

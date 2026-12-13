@@ -1,13 +1,15 @@
 # Материалы проекта
 
+[Сверка 32 пунктов](checklist.md) · [Аналитическая записка](05-analytical-note.md) · [ADR: границы](adr/0002-containers.md) · [ADR: подход](adr/0003-architecture.md) · [Набор данных](../data/sample/README.md)
+
 | Практика / документ | Где смотреть |
 |---|---|
 | Карточка, устав, WBS, матрица рисков | [Устав](01-charter.md), [задачи и оценки](04-progress.md), [команда и RACI](../TEAM.md) |
-| 1–2. Аналоги, Vision, метрики | [Анализ](vision.md) |
+| 1–2. Аналоги, Vision, метрики | [Анализ](01-charter.md#аналоги) |
 | 3–4. ТЗ, User Stories, карта, MoSCoW, Use Case | [Требования](02-requirements.md), [C4 Context](images/c4_context.png) |
 | 5–6. Контейнеры, компоненты, процесс | [Архитектура и BPMN](03-architecture.md), [график работ](04-progress.md) |
 | 7. Модель и качество данных | [ERD](images/erd.png), [словарь](03-architecture.md), [проверки](../tests/README.md) |
-| 8. Выбор стека | [ADR-0001](adr/0001-stack.md), [компетенции](../TEAM.md) |
+| 8. Выбор стека | [ADR-0001](adr/0001-tech-stack.md), [компетенции](../TEAM.md) |
 | Git и CI | [Правила](../CONTRIBUTING.md), [сценарий CI](../.github/workflows/tests.yml) |
 | Защита | [Текст и вопросы](defense/README.md), [PPTX](defense/SlotDoc.pptx), [PDF](defense/SlotDoc.pdf) |
 
