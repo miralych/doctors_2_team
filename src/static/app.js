@@ -24,7 +24,7 @@ const add = (s, n) =>
   new Date(Date.parse(s) + 86400000 * n).toISOString().slice(0, 10);
 const fmt = (s, o) =>
   new Date(s).toLocaleDateString("ru-RU", { ...o, timeZone: "UTC" });
-const short = (s) => s.slice(8) + "." + s.slice(5, 7);
+const short = (s) => s.slice(8, 10) + "." + s.slice(5, 7);
 let page = 0,
   start = demo,
   count = 7,
